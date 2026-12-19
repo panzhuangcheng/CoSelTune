@@ -12,9 +12,9 @@ Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li�
 
 ![Figure 1 from the paper. Left, CoSelTune prioritizes answer predictions and rotates targets across passes. Right, local K/V updates and cross-layer gradients follow different paths.](docs/method.svg)
 
-**[Supervision allocation](coseltune/selection.py).** We found that prioritizing answer targets can reverse the ranking of token selectors at the same budget. CoSelTune covers the whole answer when it fits. Otherwise, it anchors the first and last predictions and rotates through the remaining targets across passes.
+- **[Answer-first allocation and rotation](coseltune/selection.py).** At a fixed backward budget, prioritizing answer targets can reverse the ranking of token selectors. CoSelTune keeps all answer predictions when they fit and samples prefix positions uniformly with any slots left after covering the full suffix. If the answer exceeds the budget, each pass anchors the first answer prediction and EOS and rotates through the interior targets until all are covered.
 
-**[Asymmetric backpropagation](coseltune/adapters.py).** Only selected states pass gradients to earlier layers. Every position a selected query attends to can still help train the current layer’s key and value adapters.
+- **[Asymmetric backpropagation](coseltune/adapters.py).** Only selected states pass gradients to earlier layers. Every position a selected query attends to can still contribute local gradients to the layer’s key and value adapters. CoSelTune reduces compute and memory costs through separate backward scans for prefix and suffix queries, low-rank compression of prefix projection inputs, and blockwise prefix FFNs.
 
 ## Quick start
 

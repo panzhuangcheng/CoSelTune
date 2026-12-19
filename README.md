@@ -8,11 +8,11 @@ Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li�
 ¹ University of Electronic Science and Technology of China<br>
 ² Chengdu University of Information Technology
 
-[Core code](coseltune/) · [Quick start](#quick-start) · [Reproduction guide](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
+[Core code](coseltune/) · [Quick start](#quick-start) · [Training](docs/training.md) · [Reproduction guide](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
 
-**Which tokens should the model learn to predict? Which gradients need to cross layers?** CoSelTune keeps the full forward context while using a limited backward budget for long-context fine-tuning.
+**Which tokens should receive supervision, and which gradients need to cross layers?** CoSelTune keeps the full context in the forward pass and tackles these two questions together.
 
-**[Supervision allocation](coseltune/selection.py).** With the same budget, a model can keep learning from one fragment or gradually cover the whole answer. CoSelTune gives answer predictions priority. When a reply exceeds the budget, it keeps the first prediction and EOS, then rotates the interior targets across passes.
+**[Supervision allocation](coseltune/selection.py).** We found that reserving space for answer supervision can reverse the ranking of token selectors at the same backward budget. CoSelTune prioritizes answer predictions. For long replies, it anchors the first prediction and EOS while rotating the interior targets across passes.
 
 **[Asymmetric backpropagation](coseltune/adapters.py).** A token can help predict an answer even when its state gradient stops at the current layer. CoSelTune uses all visible keys and values to update local LoRA adapters. Only selected states pass gradients to earlier layers.
 

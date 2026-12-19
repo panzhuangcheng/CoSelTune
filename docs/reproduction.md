@@ -1,6 +1,6 @@
 # Reproducing CoSelTune
 
-[Overview](../README.md) · [Selector](../coseltune/selection.py) · [Training step](../examples/smoke.py)
+[Overview](../README.md) · [Selector](../coseltune/selection.py) · [Training step](../examples/smoke.py) · [Local training](training.md)
 
 ## Paper results
 

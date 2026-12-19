@@ -1,0 +1,17 @@
+{
+  "family": "qwen3",
+  "precision": "nf4",
+  "method": "coseltune",
+  "schedule": "rotate",
+  "examples": 128,
+  "epochs": 1,
+  "batch_size": 1,
+  "warmup": 8,
+  "ordered_first_epoch": true,
+  "budget": 0.1,
+  "seed": 20260917,
+  "selection_seed": 734003,
+  "learning_rate": 0.0002,
+  "rank": 4,
+  "scale": 2.0
+}

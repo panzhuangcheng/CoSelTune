@@ -25,3 +25,4 @@ preferred-citation:
   authors: *authors
   collection-title: "International Conference on Learning Representations"
   year: 2027
+  url: "https://github.com/panzhuangcheng/CoSelTune/blob/main/paper/CoSelTune_ICLR2027.pdf"

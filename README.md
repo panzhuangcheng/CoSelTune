@@ -6,7 +6,7 @@ Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li�
 ¹ University of Electronic Science and Technology of China<br>
 ² Chengdu University of Information Technology
 
-[Core code](coseltune/) · [Quick start](#quick-start) · [Training](docs/training.md) · [Reproduction](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
+**[Paper (PDF)](paper/CoSelTune_ICLR2027.pdf)** · [Core code](coseltune/) · [Quick start](#quick-start) · [Training](docs/training.md) · [Reproduction](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
 
 **CoSelTune can spend its entire backward budget on answer predictions and still learn from the full context.**
 
@@ -37,6 +37,6 @@ Explore the [loss function](coseltune/model.py) and the [attention backward pass
   author    = {Pan, Zhuangcheng and Li, Xinyao and Liao, Zhifei and Liu, Furan and Li, Jingjing},
   booktitle = {International Conference on Learning Representations},
   year      = {2027},
-  url       = {https://github.com/panzhuangcheng/CoSelTune}
+  url       = {https://github.com/panzhuangcheng/CoSelTune/blob/main/paper/CoSelTune_ICLR2027.pdf}
 }
 ```

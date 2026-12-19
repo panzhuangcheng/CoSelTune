@@ -5,7 +5,7 @@
 Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li¹<br>
 ¹ 电子科技大学　² 成都信息工程大学
 
-[English](README.md) · [核心代码](coseltune/) · [快速上手](#快速上手) · [训练指南](docs/training.md) · [复现指南](docs/reproduction.md) · [论文引用](README.md#citation)
+**[论文全文（PDF）](paper/CoSelTune_ICLR2027.pdf)** · [核心代码](coseltune/) · [快速上手](#快速上手) · [训练指南](docs/training.md) · [复现指南](docs/reproduction.md) · [论文引用](README.md#citation) · [English](README.md)
 
 **即使只有预测答案的位置向前一层传递梯度，CoSelTune 仍能从完整的上下文中学习。**
 

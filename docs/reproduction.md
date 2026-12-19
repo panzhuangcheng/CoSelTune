@@ -14,7 +14,9 @@ Qwen3-14B-Base, BF16, RTX PRO 6000. CoSelTune uses a 10% backward budget. Full L
 
 GovReport and OpenCode times cover 256 updates after warm-up. LongAlpaca scores average three seeds and times include warm-up for the reference seed. At 64K tokens, CoSelTune used **59.59 GiB** and **58.37 s/step** on LongAlpaca. Checkpointed Full LoRA used 72.17 GiB and 79.88 s/step. On GovReport, checkpointed Full LoRA used less peak memory (38.72 vs. 41.99 GiB).
 
-See Tables 1, 2 and 4 of the paper.
+See Tables 1, 2 and 4 of the [paper (PDF)](../paper/CoSelTune_ICLR2027.pdf).
+
+The [released selector](../coseltune/selection.py) samples prefix positions uniformly. Appendix H describes the optional BM25 variant and its effect on attention scans. Table 20 compares prefix selectors on LongAlpaca at the reference seed (961800) and excludes warm-up from total time. The BM25 implementation is outside the scope of this code release.
 
 ## Checks without training
 

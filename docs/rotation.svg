@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 264" width="1000" height="264" role="img" aria-labelledby="title desc">
+  <title id="title">CoSelTune covers ten answer targets in two passes with six slots per pass</title>
+  <desc id="desc">Both passes include the first target and EOS. The four groups alternate interior targets. The first pass selects 1, 3, 4, 7, 9 and EOS. The second selects 1, 2, 5, 6, 8 and EOS.</desc>
+  <rect width="1000" height="264" rx="15" fill="#f4f7fa"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#172c47">
+    <text x="31" y="39" font-size="22" font-weight="bold">Six slots per pass</text>
+    <text x="961" y="39" font-size="16" text-anchor="end" fill="#435671">10 answer targets · 2 fixed anchors</text>
+    <path d="M31 56 H969" stroke="#d5dfe8"/>
+    <g font-size="17" font-weight="bold">
+      <text x="31" y="107">Pass 1</text>
+      <text x="31" y="168">Pass 2</text>
+    </g>
+    <g fill="#2b4570">
+      <rect x="127" y="77" width="59" height="46" rx="7"/>
+      <rect x="127" y="138" width="59" height="46" rx="7"/>
+      <rect x="758" y="77" width="68" height="46" rx="7"/>
+      <rect x="758" y="138" width="68" height="46" rx="7"/>
+    </g>
+    <path stroke="#c6d2db" d="M196 77 V184 M334 77 V184 M472 77 V184 M610 77 V184 M748 77 V184"/>
+    <g font-size="18" text-anchor="middle" font-weight="bold" fill="white">
+      <text x="156.5" y="107">1</text><text x="156.5" y="168">1</text>
+      <text x="792" y="107">EOS</text><text x="792" y="168">EOS</text>
+      <rect x="207" y="77" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="234.5" y="107" fill="#516780">2</text>
+      <rect x="268" y="77" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="295.5" y="107" fill="white">3</text>
+      <rect x="345" y="77" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="372.5" y="107" fill="white">4</text>
+      <rect x="406" y="77" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="433.5" y="107" fill="#516780">5</text>
+      <rect x="483" y="77" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="510.5" y="107" fill="#516780">6</text>
+      <rect x="544" y="77" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="571.5" y="107" fill="white">7</text>
+      <rect x="621" y="77" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="648.5" y="107" fill="#516780">8</text>
+      <rect x="682" y="77" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="709.5" y="107" fill="white">9</text>
+      <rect x="207" y="138" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="234.5" y="168" fill="white">2</text>
+      <rect x="268" y="138" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="295.5" y="168" fill="#516780">3</text>
+      <rect x="345" y="138" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="372.5" y="168" fill="#516780">4</text>
+      <rect x="406" y="138" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="433.5" y="168" fill="white">5</text>
+      <rect x="483" y="138" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="510.5" y="168" fill="white">6</text>
+      <rect x="544" y="138" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="571.5" y="168" fill="#516780">7</text>
+      <rect x="621" y="138" width="55" height="46" rx="7" fill="#087e78"/>
+      <text x="648.5" y="168" fill="white">8</text>
+      <rect x="682" y="138" width="55" height="46" rx="7" fill="#e1e8f0"/>
+      <text x="709.5" y="168" fill="#516780">9</text>
+    </g>
+    <g text-anchor="end">
+      <text x="963" y="107" font-size="21" font-weight="bold">6 / 10</text>
+      <text x="963" y="168" font-size="21" font-weight="bold" fill="#087e78">10 / 10</text>
+      <text x="963" y="188" font-size="13" fill="#435671">covered so far</text>
+    </g>
+    <g font-size="15" fill="#405572">
+      <rect x="127" y="216" width="16" height="16" rx="4" fill="#2b4570"/>
+      <text x="152" y="230">Fixed anchor</text>
+      <rect x="334" y="216" width="16" height="16" rx="4" fill="#087e78"/>
+      <text x="359" y="230">Rotating target</text>
+      <rect x="558" y="216" width="16" height="16" rx="4" fill="#e1e8f0" stroke="#bdccd7"/>
+      <text x="583" y="230">Omitted from this pass’s loss</text>
+    </g>
+  </g>
+</svg>

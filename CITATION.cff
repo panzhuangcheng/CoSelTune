@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "If you use CoSelTune, please cite the ICLR 2027 paper below."
+title: CoSelTune
+type: software
+repository-code: "https://github.com/panzhuangcheng/CoSelTune"
+authors: &authors
+  - given-names: Zhuangcheng
+    family-names: Pan
+    affiliation: University of Electronic Science and Technology of China
+  - given-names: Xinyao
+    family-names: Li
+    affiliation: University of Electronic Science and Technology of China
+  - given-names: Zhifei
+    family-names: Liao
+    affiliation: University of Electronic Science and Technology of China
+  - given-names: Furan
+    family-names: Liu
+    affiliation: Chengdu University of Information Technology
+  - given-names: Jingjing
+    family-names: Li
+    affiliation: University of Electronic Science and Technology of China
+preferred-citation:
+  type: conference-paper
+  title: "CoSelTune: Co-Designing Token Selection and Backward Computation for Efficient Long-Context Fine-Tuning"
+  authors: *authors
+  collection-title: "International Conference on Learning Representations"
+  year: 2027

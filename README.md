@@ -1,26 +1,24 @@
-# CoSelTune
+# CoSelTune · ICLR 2027
 
-**CoSelTune: Co-Designing Token Selection and Backward Computation for Efficient Long-Context Fine-Tuning**<br>
-Accepted at the International Conference on Learning Representations **(ICLR 2027)**
+**Co-Designing Token Selection and Backward Computation for Efficient Long-Context Fine-Tuning**
 
-Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li¹
-
+Zhuangcheng Pan¹ · Xinyao Li¹ · Zhifei Liao¹ · Furan Liu² · Jingjing Li¹<br>
 ¹ University of Electronic Science and Technology of China<br>
 ² Chengdu University of Information Technology
 
-[Core code](coseltune/) · [Quick start](#quick-start) · [Training](docs/training.md) · [Reproduction guide](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
+[Core code](coseltune/) · [Quick start](#quick-start) · [Training](docs/training.md) · [Reproduction](docs/reproduction.md) · [Citation](#citation) · [中文](README_zh.md)
 
-**Which tokens should receive supervision, and which gradients need to cross layers?** CoSelTune keeps the full context in the forward pass and tackles these two questions together.
+**CoSelTune can spend its entire backward budget on answer predictions and still learn from the full context.**
 
-**[Supervision allocation](coseltune/selection.py).** We found that reserving space for answer supervision can reverse the ranking of token selectors at the same backward budget. CoSelTune prioritizes answer predictions. For long replies, it anchors the first prediction and EOS while rotating the interior targets across passes.
+![Figure 1 from the paper. Left, CoSelTune prioritizes answer predictions and rotates targets across passes. Right, local K/V updates and cross-layer gradients follow different paths.](docs/method.svg)
 
-**[Asymmetric backpropagation](coseltune/adapters.py).** A token can help predict an answer even when its state gradient stops at the current layer. CoSelTune uses all visible keys and values to update local LoRA adapters. Only selected states pass gradients to earlier layers.
+**[Supervision allocation](coseltune/selection.py).** We found that prioritizing answer targets can reverse the ranking of token selectors at the same budget. CoSelTune covers the whole answer when it fits. Otherwise, it anchors the first and last predictions and rotates through the remaining targets across passes.
 
-![CoSelTune rotates answer supervision and separates local adapter updates from cross-layer state gradients.](docs/method.svg)
+**[Asymmetric backpropagation](coseltune/adapters.py).** Only selected states pass gradients to earlier layers. Every position a selected query attends to can still help train the current layer’s key and value adapters.
 
 ## Quick start
 
-Run a training step on a tiny, randomly initialized model with Python 3.11 or newer.
+Run one training step with Python 3.11+ and a tiny, randomly initialized model.
 
 ```bash
 git clone https://github.com/panzhuangcheng/CoSelTune.git
@@ -29,7 +27,7 @@ python -m pip install -e ".[train]"
 python -m examples.smoke
 ```
 
-Start with [`coseltune_loss`](coseltune/model.py) to see how [selection](coseltune/selection.py), [attention](coseltune/attention.py) and [adapter gradients](coseltune/adapters.py) fit together. The [reproduction guide](docs/reproduction.md) includes paper results, coverage checks and paired tests.
+Explore the [loss function](coseltune/model.py) and the [attention backward pass](coseltune/attention.py).
 
 ## Citation
 

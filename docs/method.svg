@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="280" viewBox="0 0 1080 280" role="img" aria-labelledby="title desc">
+  <title id="title">How CoSelTune allocates supervision and routes gradients</title>
+  <desc id="desc">First-answer and EOS predictions are kept, while the chosen interior targets change across passes. Visible keys and values contribute to local adapter updates. Only selected states pass gradients to earlier layers.</desc>
+  <defs>
+    <marker id="teal" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#62dbc0"/>
+    </marker>
+    <marker id="blue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="5" markerHeight="5" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10Z" fill="#99c2fc"/>
+    </marker>
+  </defs>
+  <rect width="1080" height="280" rx="16" fill="#102338"/>
+  <path d="M540 30V250" stroke="#3a536b"/>
+  <g font-family="DejaVu Sans,Arial,sans-serif" fill="#f5f9fe">
+    <g font-size="23" font-weight="bold">
+      <text x="32" y="44">Supervision allocation</text>
+      <text x="575" y="44">Asymmetric backpropagation</text>
+    </g>
+    <g font-size="16" fill="#c1d0e1">
+      <text x="33" y="73">Which answer targets enter the loss?</text>
+      <text x="576" y="73">Which gradients cross layers?</text>
+    </g>
+    <g font-size="16">
+      <text x="33" y="135">This pass</text>
+      <text x="33" y="199">Next pass</text>
+    </g>
+    <g fill="#99c2fc">
+      <rect x="130" y="109" width="59" height="40" rx="7"/><rect x="130" y="173" width="59" height="40" rx="7"/>
+      <rect x="451" y="109" width="55" height="40" rx="7"/><rect x="451" y="173" width="55" height="40" rx="7"/>
+    </g>
+    <g font-size="15" font-weight="bold" fill="#102338" text-anchor="middle">
+      <text x="159" y="134">First</text><text x="159" y="198">First</text>
+      <text x="478" y="134">EOS</text><text x="478" y="198">EOS</text>
+    </g>
+    <g fill="#62dbc0">
+      <rect x="202" y="109" width="34" height="40" rx="6"/><rect x="286" y="109" width="34" height="40" rx="6"/><rect x="370" y="109" width="34" height="40" rx="6"/>
+      <rect x="242" y="173" width="34" height="40" rx="6"/><rect x="326" y="173" width="34" height="40" rx="6"/><rect x="410" y="173" width="34" height="40" rx="6"/>
+    </g>
+    <g fill="#2c445e">
+      <rect x="242" y="109" width="34" height="40" rx="6"/><rect x="326" y="109" width="34" height="40" rx="6"/><rect x="410" y="109" width="34" height="40" rx="6"/>
+      <rect x="202" y="173" width="34" height="40" rx="6"/><rect x="286" y="173" width="34" height="40" rx="6"/><rect x="370" y="173" width="34" height="40" rx="6"/>
+    </g>
+    <path d="M219 152L258 170 M303 152L342 170 M387 152L426 170" stroke="#62dbc0" stroke-width="2" marker-end="url(#teal)"/>
+    <g font-size="15">
+      <circle cx="138" cy="243" r="6" fill="#99c2fc"/><text x="153" y="248" fill="#c9e1ff">Fixed anchors</text>
+      <circle cx="312" cy="243" r="6" fill="#62dbc0"/><text x="327" y="248" fill="#98f0df">Rotating targets</text>
+    </g>
+    <rect x="577" y="98" width="468" height="42" rx="9" fill="#233c56"/>
+    <text x="811" y="125" text-anchor="middle" font-size="17" font-weight="bold">Gradients from selected queries</text>
+    <path d="M690 140V174" stroke="#62dbc0" stroke-width="2.5" marker-end="url(#teal)"/>
+    <path d="M932 140V174" stroke="#99c2fc" stroke-width="2.5" marker-end="url(#blue)"/>
+    <rect x="577" y="179" width="226" height="75" rx="9" fill="#123b42" stroke="#49bba9"/>
+    <rect x="819" y="179" width="226" height="75" rx="9" fill="#1a3757" stroke="#7eaadd"/>
+    <g text-anchor="middle" font-size="17" font-weight="bold">
+      <text x="690" y="208" fill="#96f2dd">Local K/V adapters</text>
+      <text x="932" y="208" fill="#b9d7ff">Previous layer</text>
+    </g>
+    <g text-anchor="middle" font-size="15">
+      <text x="690" y="234">All visible positions</text>
+      <text x="932" y="234">Selected states only</text>
+    </g>
+  </g>
+</svg>

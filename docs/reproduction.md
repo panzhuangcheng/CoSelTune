@@ -2,6 +2,20 @@
 
 [Overview](../README.md) · [Selector](../coseltune/selection.py) · [Training step](../examples/smoke.py)
 
+## Paper results
+
+Qwen3-14B-Base, BF16, RTX PRO 6000. CoSelTune uses a 10% backward budget. Full LoRA uses gradient checkpointing. Each score belongs to its own transfer suite.
+
+| Training corpus | Transfer metric | Full LoRA | CoSelTune | Full LoRA time | CoSelTune time |
+| --- | --- | ---: | ---: | ---: | ---: |
+| GovReport | Five-task mean | 45.54 | 44.76 | 12.21 h | 5.53 h |
+| OpenCode | Three-task macro F1 | 35.77 | 41.82 | 11.20 h | 7.65 h |
+| LongAlpaca | Five-task mean | 38.64 | 38.97 | 2,262 s | 1,521 s |
+
+GovReport and OpenCode times cover 256 updates after warm-up. LongAlpaca scores average three seeds and times include warm-up for the reference seed. At 64K tokens, CoSelTune used **59.59 GiB** and **58.37 s/step** on LongAlpaca. Checkpointed Full LoRA used 72.17 GiB and 79.88 s/step. On GovReport, checkpointed Full LoRA used less peak memory (38.72 vs. 41.99 GiB).
+
+See Tables 1, 2 and 4 of the paper.
+
 ## Checks without training
 
 Run these commands at the repository root. The first two need only Python 3.11+. The paired analysis requires NumPy, tested with 2.5.3.
@@ -28,6 +42,23 @@ The [paired analysis](../reproduce/paired.py) reads [numeric arrays](../reproduc
 - **Validation CE** resamples 128 complete replies and weights by target count. Differences are control minus CoSelTune. Positive values indicate lower CE for CoSelTune.
 - **CodeScout-Pro** compares continuation F1 at positions 33–128 after supplying 1 or 32 reference tokens. Opening accuracy contrasts vary the Q source, K/V source, update direction and norm.
 - **LongAlpaca** uses the BF16 reference seed. Five transfer tasks with a total of 777 examples receive equal weight.
+
+## Inspect the target schedule
+
+![Rotation with six slots and ten targets](rotation.svg)
+
+Try the example in the figure. State `j` predicts `labels[j + 1]`. The last prompt token is the first suffix state.
+
+```python
+from coseltune import select
+
+labels = [-100] * 50 + [1] * 9 + [2]  # 50 prompt tokens, 9 answer tokens, EOS
+for epoch in range(2):
+    mask = select(labels, prefix_length=49, example_id="demo", epoch=epoch)
+    print(mask.targets)
+# (49, 51, 52, 55, 57, 58)
+# (49, 50, 53, 54, 56, 58)
+```
 
 ## Numerical checks
 
